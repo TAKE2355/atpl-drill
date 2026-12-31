@@ -451,7 +451,7 @@ function quizView(){
   var p = pOf(it);
   var h = '<div class="qtop"><div class="qbar"><button class="back" data-act="exit">← 終了</button><div class="ttl">'+esc(c.s.name)+'</div><div class="cnt">'+(se.idx+1)+' / '+n+'</div></div>'+
           '<div class="prog"><i style="width:'+Math.round((se.idx+(dn?1:0))*100/n)+'%"></i></div></div>';
-  h += '<div class="code"><span>'+esc(shortOf(it.r))+' · '+it.sid+' · 問'+q.no+'</span>'+(needsReview(p)&&!dn?'<span class="pill warn">要復習</span>':'')+'<span class="pill">'+KIND[se.kind]+'</span></div>';
+  h += '<div class="code"><span>'+esc(shortOf(it.r))+' · '+it.sid+' · 問'+q.no+'</span>'+(rd && rd.ai ? '<span class="pill warn">AI作成の練習問題</span>' : '')+(needsReview(p)&&!dn?'<span class="pill warn">要復習</span>':'')+'<span class="pill">'+KIND[se.kind]+'</span></div>';
   h += '<div class="stem">'+q.stem.map(function(l){ return '<p'+(/^\([a-e]\)|^[①-⑤]/.test(l)?' class="stmt"':'')+'>'+fmt(l)+'</p>'; }).join('')+'</div>';
   h += '<div class="tools">';
   if(group){
@@ -484,7 +484,7 @@ function quizView(){
     var cf = q.conf==='h' ? '確度 高' : (q.conf==='l' ? '確度 低・要確認' : '確度 中・要確認');
     h += '<div class="explain"><h3>解説 <span class="pill">AI作成</span> <span class="pill'+(q.conf==='h'?'':' warn')+'">'+cf+'</span></h3>'+
       q.exp.split('\n').map(function(l){return '<p>'+fmt(l)+'</p>';}).join('')+
-      '<p class="disc">正解は国土交通省の公表解答によります。解説はAIが作成した参考情報で、法規・数値は最新の資料で確認してください。</p></div>';
+      '<p class="disc">'+(rd && rd.ai ? 'この問題と解説はAIが作成した練習用で、国土交通省の試験問題ではありません。法規・数値は必ず最新の資料で確認してください。' : '正解は国土交通省の公表解答によります。解説はAIが作成した参考情報で、法規・数値は最新の資料で確認してください。')+'</p></div>';
   }
   var last = se.idx===n-1;
   h += '<div class="dock"><div class="in">'+(se.idx>0?'<button class="btn" data-act="prev">前へ</button>':'<span></span>')+
